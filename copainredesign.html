@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copain Website Strategy Recommendations</title>
+  <style>
+    :root {
+      --paper: #f7f1e6;
+      --paper-deep: #eadfce;
+      --surface: rgba(255, 251, 245, 0.88);
+      --surface-strong: #fcf7ef;
+      --ink: #181513;
+      --ink-soft: #26211d;
+      --muted: #5f5448;
+      --soft: #847768;
+      --line: rgba(29, 24, 20, 0.12);
+      --line-strong: rgba(29, 24, 20, 0.2);
+      --olive: #676550;
+      --olive-soft: rgba(103, 101, 80, 0.1);
+      --brown: #7a5f48;
+      --brown-soft: rgba(122, 95, 72, 0.1);
+      --shadow: 0 18px 38px rgba(24, 21, 19, 0.07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 28%),
+        linear-gradient(180deg, #f4ecde 0%, #f7f1e6 42%, #f1e7d8 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(86, 68, 51, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(86, 68, 51, 0.015) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 72%);
+      opacity: 0.35;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 88px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(18, 16, 15, 0.98), rgba(28, 24, 21, 0.96));
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 241, 230, 0.12), transparent 68%);
+    }
+
+    .eyebrow,
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+
+    .eyebrow::before,
+    .section-index::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .hero-grid,
+    .split,
+    .three-up,
+    .summary-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+      align-items: start;
+    }
+
+    .hero-shell {
+      padding: 38px;
+      border: 1px solid rgba(247, 241, 230, 0.12);
+      border-radius: calc(var(--radius-xl) - 6px);
+      background:
+        linear-gradient(180deg, rgba(247, 241, 230, 0.04), rgba(247, 241, 230, 0.02));
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h1 {
+      max-width: 12ch;
+      font-size: clamp(3rem, 5vw, 5.1rem);
+      line-height: 0.92;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.55rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    strong {
+      color: var(--ink);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .lead {
+      max-width: 62ch;
+      font-size: 1.16rem;
+      color: rgba(247, 241, 230, 0.82);
+    }
+
+    .section {
+      margin-bottom: 24px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(252, 247, 239, 0.96), rgba(248, 242, 233, 0.92));
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      max-width: 64ch;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 26px;
+    }
+
+    .summary-card,
+    .tile,
+    .review-card,
+    .signal,
+    .flow-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 251, 246, 0.94);
+    }
+
+    .summary-card {
+      padding: 22px;
+    }
+
+    .summary-card p:last-child,
+    .tile p:last-child,
+    .review-card p:last-child,
+    .signal p:last-child {
+      margin-bottom: 0;
+    }
+
+    .meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown);
+      background: var(--brown-soft);
+    }
+
+    .tooltip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin-left: 8px;
+      vertical-align: middle;
+      z-index: 2;
+    }
+
+    .tooltip-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(122, 95, 72, 0.35);
+      border-radius: 50%;
+      background: rgba(122, 95, 72, 0.08);
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: help;
+    }
+
+    .tooltip-bubble {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 12px);
+      width: min(280px, 72vw);
+      padding: 12px 14px;
+      border: 1px solid rgba(247, 241, 230, 0.12);
+      border-radius: var(--radius-sm);
+      background: rgba(24, 21, 19, 0.96);
+      box-shadow: 0 18px 34px rgba(24, 21, 19, 0.18);
+      color: #f7f1e6;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(6px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .tooltip-bubble strong {
+      color: #f7f1e6;
+    }
+
+    .tooltip-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 10px;
+      height: 10px;
+      background: rgba(24, 21, 19, 0.96);
+      border-right: 1px solid rgba(247, 241, 230, 0.12);
+      border-bottom: 1px solid rgba(247, 241, 230, 0.12);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .tooltip:hover .tooltip-bubble,
+    .tooltip:focus-within .tooltip-bubble {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hero .tooltip-dot {
+      border-color: rgba(247, 241, 230, 0.24);
+      background: rgba(247, 241, 230, 0.08);
+      color: #f7f1e6;
+    }
+
+    .hero-copy .eyebrow,
+    .hero-copy h1,
+    .hero-copy p,
+    .hero-copy li,
+    .hero-copy strong,
+    .hero-copy .brand-note,
+    .hero-copy .hero-quote {
+      color: #f7f1e6;
+    }
+
+    .hero-copy .eyebrow {
+      color: rgba(247, 241, 230, 0.76);
+    }
+
+    .hero-copy .eyebrow::before {
+      opacity: 0.38;
+    }
+
+    .hero .signal .meta {
+      background: rgba(247, 241, 230, 0.08);
+      color: rgba(247, 241, 230, 0.78);
+      border: 1px solid rgba(247, 241, 230, 0.12);
+    }
+
+    .hero .signal {
+      background: linear-gradient(180deg, rgba(247, 241, 230, 0.08), rgba(247, 241, 230, 0.04));
+      border-color: rgba(247, 241, 230, 0.14);
+    }
+
+    .hero .signal,
+    .hero .signal p,
+    .hero .signal li,
+    .hero .signal strong {
+      color: #f7f1e6;
+    }
+
+    .hero .summary-card,
+    .hero .summary-card p,
+    .hero .summary-card strong {
+      color: var(--ink);
+    }
+
+    .hero .summary-card .meta {
+      background: var(--brown-soft);
+      color: var(--brown);
+      border: none;
+    }
+
+    .split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three-up {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tile,
+    .review-card,
+    .signal {
+      padding: 22px;
+    }
+
+    .signal {
+      background: linear-gradient(180deg, rgba(251, 246, 238, 0.96), rgba(246, 238, 227, 0.92));
+      border-color: var(--line-strong);
+    }
+
+    .signal strong {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 251, 246, 0.84);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .cta-chip {
+      background: var(--ink);
+      color: #f9f3ea;
+      border-color: transparent;
+    }
+
+    .hero-copy .pill {
+      background: rgba(247, 241, 230, 0.08);
+      border-color: rgba(247, 241, 230, 0.14);
+      color: #f7f1e6;
+    }
+
+    .hero-copy .cta-chip {
+      background: #f7f1e6;
+      color: var(--ink);
+    }
+
+    .flow-card {
+      margin-top: 22px;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(246, 240, 230, 0.92), rgba(255, 252, 247, 0.92));
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flow-step {
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 251, 245, 0.95);
+      border: 1px solid var(--line);
+      text-align: center;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .flow-step span {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0 0;
+      color: var(--soft);
+      font-size: 0.92rem;
+    }
+
+    .rule::before,
+    .rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 0.96rem;
+    }
+
+    .brand-mark {
+      width: min(100%, 480px);
+      margin-bottom: 28px;
+      filter: brightness(0) invert(1);
+      opacity: 0.94;
+    }
+
+    .brand-note {
+      margin-bottom: 18px;
+      color: rgba(247, 241, 230, 0.72);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-quote {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(247, 241, 230, 0.12);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 1.04rem;
+      line-height: 1.55;
+      color: rgba(247, 241, 230, 0.86);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split,
+      .summary-grid,
+      .review-grid,
+      .flow-steps,
+      .three-up {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .section {
+        padding: 28px;
+      }
+
+      .hero-shell {
+        padding: 28px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 24px 16px 60px;
+      }
+
+      .hero,
+      .section {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .hero-shell {
+        padding: 22px;
+      }
+
+      .lead {
+        font-size: 1.04rem;
+      }
+
+      .tooltip-bubble {
+        left: 0;
+        transform: translateX(0) translateY(6px);
+      }
+
+      .tooltip:hover .tooltip-bubble,
+      .tooltip:focus-within .tooltip-bubble {
+        transform: translateX(0) translateY(0);
+      }
+
+      .tooltip-bubble::after {
+        left: 18px;
+        transform: translateX(0) rotate(45deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-shell">
+        <img class="brand-mark" src="Copain_Main_Black_solo.png" alt="Copain logo" />
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Website Strategy Recommendation</div>
+            <div class="brand-note">French bakery and coffee shop</div>
+            <h1>A digital experience shaped more like a bakery than a dashboard.</h1>
+            <p class="lead">
+              The redesign should feel editorial, hospitable, and quietly premium. It should reflect Copain’s
+              French-inspired identity while guiding guests toward ordering, reservations, and catering without losing
+              the pleasure of browsing the menu.
+            </p>
+            <div class="pill-list">
+              <span class="pill">Menu</span>
+              <span class="pill">Catering</span>
+              <span class="pill">Locations</span>
+              <span class="pill">About</span>
+              <span class="pill cta-chip">Order Now</span>
+              <span class="pill cta-chip">Reserve</span>
+            </div>
+            <p class="hero-quote">
+              The opportunity is to carry forward the sense of craft, daily ritual, and old-world warmth already
+              present in the brand, while making next steps clearer across every location and every intent level.
+            </p>
+          </div>
+
+          <div class="signal">
+            <div class="meta">Strategic Focus</div>
+            <p><strong>Primary conversion goals</strong></p>
+            <ul>
+              <li><strong>Order Online</strong> via Toast</li>
+              <li><strong>Reservations</strong> via OpenTable</li>
+              <li><strong>Catering inquiries</strong> via TripleSeat, with Field Pea secondary</li>
+            </ul>
+            <p style="margin-top: 16px;">
+              Menu discovery should sit alongside those actions, giving guests room to explore featured, seasonal, and
+              signature offerings before they commit.
+            </p>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="meta">Navigation</div>
+            <p>Keep the site map concise and let the strongest actions live as refined utility CTAs in the header.</p>
+          </div>
+          <div class="summary-card">
+            <div class="meta">User Flow</div>
+            <p>Do not interrupt entry with a location gate. Ask for location only once someone chooses to order or reserve.</p>
+          </div>
+          <div class="summary-card">
+            <div class="meta">Measurement</div>
+            <p>Track destination intent, location selection, and meaningful menu discovery through GTM from the start.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">01 Navigation Recommendation</div>
+        <h2>A focused primary navigation keeps the experience elegant.</h2>
+        <p>
+          The navigation should stay clean and intuitive, with brand and browsing pages separated from direct action
+          buttons. This preserves clarity without diluting conversion visibility.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="tile">
+          <div class="meta">Primary Pages</div>
+          <h3>Main navigation</h3>
+          <ul>
+            <li><strong>Menu</strong></li>
+            <li><strong>Catering</strong></li>
+            <li><strong>Locations</strong></li>
+            <li><strong>About</strong></li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Header Actions</div>
+          <h3>Utility CTA buttons</h3>
+          <ul>
+            <li><strong>Order Now</strong></li>
+            <li><strong>Reserve</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="signal" style="margin-top: 20px;">
+        <p>
+          <strong>Recommendation:</strong> treat <strong>Order Now</strong> and <strong>Reserve</strong> as utility
+          actions rather than standard menu links. <strong>Catering</strong> should remain a core navigation page
+          because guests often want to understand the offering before inquiring.
+        </p>
+      </div>
+
+      <p style="margin-top: 18px;">
+        <strong>Contact</strong> and <strong>Wholesale</strong> do not need to remain in the primary navigation, but
+        both should stay visible in the footer and other secondary pathways so general contact information and B2B
+        access remain easy to find.
+      </p>
+
+      <p class="rule">Recommended header structure</p>
+
+      <div class="pill-list">
+        <span class="pill">Left / center: Menu</span>
+        <span class="pill">Left / center: Catering</span>
+        <span class="pill">Left / center: Locations</span>
+        <span class="pill">Left / center: About</span>
+        <span class="pill cta-chip">Right: Order Now</span>
+        <span class="pill cta-chip">Right: Reserve</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">02 CTA Behavior</div>
+        <h2>Ordering should be location-aware, while reservations should stay simple.</h2>
+        <p>
+          The CTA logic should reflect the realities of the business as it exists today, while keeping the guest
+          journey smooth and intuitive.
+        </p>
+      </div>
+
+      <div class="three-up">
+        <div class="tile">
+          <div class="meta">Order Now</div>
+          <h3>Route through a location selector</h3>
+          <p>
+            Clicking <strong>Order Now</strong> should open a location selector modal or dropdown, then route the guest
+            to the correct location-specific Toast ordering page.
+          </p>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Reserve</div>
+          <h3>Route directly to Ballantyne</h3>
+          <p>
+            Clicking <strong>Reserve</strong> should route directly to the <strong>Ballantyne</strong> OpenTable page.
+            Because reservations are only available there, a reserve location selector is unnecessary.
+          </p>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Catering</div>
+          <h3>Use a single shared destination</h3>
+          <p>
+            Because catering routes to one shared destination, <strong>Catering</strong> does not need a location
+            selector and can go directly to the catering experience and inquiry path.
+          </p>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span>Order</span>
+            Order Now → Select Location → Correct Toast Link
+          </div>
+          <div class="flow-step">
+            <span>Reserve</span>
+            Reserve → Ballantyne OpenTable Link
+          </div>
+          <div class="flow-step">
+            <span>Catering</span>
+            Catering → Shared Destination → Inquiry Experience
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">03 Location Logic</div>
+        <h2>Do not force a location choice on entry.</h2>
+        <p>
+          During strategy discussions, one idea considered was introducing a location gate at site entry so guests
+          would choose SouthPark, Winston-Salem, or Ballantyne before proceeding. It is worth addressing directly
+          because the multi-location model makes that seem like a reasonable option at first glance.
+        </p>
+        <p>
+          A mandatory location gate creates friction too early, particularly for first-time visitors, menu browsers,
+          and guests arriving through search, social, or seasonal campaigns.
+        </p>
+      </div>
+
+      <div class="signal">
+        <p>
+          <strong>Recommended approach:</strong> let users enter the site naturally, browse content freely, and only
+          request location when it is necessary to complete a location-specific action.
+        </p>
+      </div>
+
+      <p style="margin-top: 18px;">
+        The analytics reinforce this direction. <strong>/locations</strong> is one of the highest-intent pages on the
+        current site, which suggests guests actively seek location context, but not necessarily as the first barrier to
+        entry.
+        <span class="tooltip" tabindex="0">
+          <span class="tooltip-dot">i</span>
+          <span class="tooltip-bubble">Analytics note: <strong>/locations</strong> recorded 19,919 views and 17,658 active users in the July 20, 2025 to March 19, 2026 export.</span>
+        </span>
+      </p>
+
+      <div class="split" style="margin-top: 20px;">
+        <div class="tile">
+          <div class="meta">Why This Matters</div>
+          <ul>
+            <li>It reduces early friction and preserves momentum.</li>
+            <li>It supports discovery before commitment.</li>
+            <li>It feels more hospitable for new and returning guests alike.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Best-Practice Behavior</div>
+          <ul>
+            <li>Allow normal site entry with no forced gate.</li>
+            <li>Trigger location selection only for <strong>Order Now</strong>.</li>
+            <li>Let <strong>Reserve</strong> route directly to Ballantyne.</li>
+            <li>Optionally remember a preferred location for future convenience.</li>
+            <li>Use that preferred location to prefill later order flows.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top: 20px;">
+        <div class="tile">
+          <div class="meta">Recommended Location IA</div>
+          <ul>
+            <li>Keep <strong>Locations</strong> as a clickable top-level navigation item.</li>
+            <li>Use that parent page as a full overview of all locations.</li>
+            <li>Create individual landing pages for <strong>SouthPark</strong>, <strong>Winston-Salem</strong>, and <strong>Ballantyne</strong>.</li>
+            <li>Use those pages for hours, address, parking context, and location-specific CTAs.</li>
+            <li>Link each location page directly to that location’s menu view.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Dropdown Guidance</div>
+          <ul>
+            <li>An optional desktop dropdown under <strong>Locations</strong> is appropriate.</li>
+            <li>The parent item should still route directly to the overview page.</li>
+            <li>On mobile, use an expanded subnav rather than a hover-style dropdown pattern.</li>
+            <li>This keeps the IA clear while improving local SEO and route-specific usability.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">04 Menu Discovery</div>
+        <h2>“Our Daily Bread” should translate naturally into the digital experience.</h2>
+        <p>
+          Menu discovery should be treated as a strategic objective, not just supporting content. Many guests will not
+          be ready to click into Toast immediately. They want to understand the offering, notice what is seasonal, and
+          discover what makes Copain distinctive before taking action. Just as importantly, fresh menu storytelling can
+          give them a reason to return to the site regularly.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="tile">
+          <div class="meta">Why It Matters</div>
+          <ul>
+            <li>It supports first-time visitors who are still deciding.</li>
+            <li>It creates space for featured and seasonal storytelling.</li>
+            <li>It keeps users engaged longer within the brand environment.</li>
+            <li>It can meaningfully increase intent before outbound clicks occur.</li>
+            <li>It gives returning guests a reason to check back for featured items and limited-time offerings.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">What To Include</div>
+          <ul>
+            <li>Featured items on the homepage.</li>
+            <li>A rotating “what’s featured now” or seasonal highlight module.</li>
+            <li>Seasonal and limited-time callouts.</li>
+            <li>Signature categories on the Menu page.</li>
+            <li>Visual discovery modules that feel editorial and appetite-driven.</li>
+            <li>Clear pathways from featured items into ordering where appropriate.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top: 20px;">
+        <div class="tile">
+          <div class="meta">Menu Page Recommendation</div>
+          <ul>
+            <li>Use one top-level <strong>Menu</strong> page as the primary discovery hub.</li>
+            <li>Let guests browse featured items, seasonal offerings, and signature categories before narrowing by location.</li>
+            <li>Allow easy location filtering within the page for <strong>SouthPark</strong>, <strong>Winston-Salem</strong>, and <strong>Ballantyne</strong>.</li>
+            <li>Keep the experience in structured HTML so menu content is indexable, browsable, and trackable.</li>
+            <li>Cross-link each menu location view back to its corresponding location page for hours, directions, and action paths.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Location Variation And PDFs</div>
+          <ul>
+            <li>Accommodate differing menus by location with tabs, chips, or segmented filters.</li>
+            <li>Label items or sections by location where availability differs.</li>
+            <li>Keep PDF menus as a secondary fallback, not the primary browsing experience.</li>
+            <li>Offer <strong>Download PDF</strong> links for guests who want a printable or shareable version.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">05 Homepage Direction</div>
+        <h2>The homepage should balance atmosphere, discovery, and action.</h2>
+        <p>
+          The homepage is the most important introduction to the brand. It should invite guests in, showcase what is
+          special, and make the next step feel obvious without becoming transactional too quickly. It should feel closer
+          to a refined boulangerie and cafe experience than a conventional conversion-first homepage.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="tile">
+          <div class="meta">Recommended Sections</div>
+          <ul>
+            <li>Hero with <strong>Order Now</strong> and <strong>Reserve</strong> CTA buttons</li>
+            <li>Featured menu items and seasonal highlights</li>
+            <li>A recurring featured-items module designed to reward repeat visits</li>
+            <li>Catering callout section</li>
+            <li>Locations preview with links to the overview page and individual location pages</li>
+            <li>Brand story or quality positioning</li>
+            <li>Social proof, press, or guest testimonials</li>
+            <li>A closing CTA section</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Homepage Goal</div>
+          <p>
+            Help guests quickly decide whether they want to order, reserve, browse the menu, explore a location, or
+            learn more about catering, while preserving the warmth and craft of the Copain brand. The homepage should
+            also function as an information tool guests want to revisit for featured items, seasonal offerings, and
+            what is new.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">06 Catering Pathway</div>
+        <h2>Catering deserves its own thoughtful sales experience.</h2>
+        <p>
+          Catering should not be reduced to a single utility link. It is a meaningful business line and should be
+          presented with the same confidence and clarity as the rest of the site.
+        </p>
+      </div>
+
+      <div class="tile" style="margin-top: 20px;">
+        <ul>
+          <li>Keep <strong>Catering</strong> in the main navigation.</li>
+          <li>Feature catering clearly on the homepage.</li>
+          <li>Create a strong dedicated catering page with clear inquiry pathways.</li>
+          <li>Use the main catering page as the canonical destination unless a campaign or seasonal page has truly distinct content.</li>
+          <li>Support campaign needs with focused catering landing pages only when the content is genuinely unique.</li>
+          <li>Use TripleSeat as the primary inquiry route, with Field Pea secondary where needed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">07 Wholesale Pathway</div>
+        <h2>Wholesale should remain visible as a secondary business pathway.</h2>
+        <p>
+          Wholesale is a meaningful audience need, but based on current traffic it does not warrant displacing the core
+          guest-facing navigation priorities.
+          <span class="tooltip" tabindex="0">
+            <span class="tooltip-dot">i</span>
+            <span class="tooltip-bubble">Analytics note: <strong>/wholesale</strong> drew 2,225 views and 1,729 active users, which is meaningful, but still well behind locations and the broader catering footprint.</span>
+          </span>
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="tile">
+          <div class="meta">Recommendation</div>
+          <ul>
+            <li>Maintain a dedicated <strong>Wholesale</strong> page.</li>
+            <li>Keep it visible in the footer and other secondary navigation patterns.</li>
+            <li>Consider a tasteful homepage or About-page callout if wholesale growth is a business priority.</li>
+            <li>Present it as a distinct B2B pathway rather than a primary guest CTA.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Tracking</div>
+          <ul>
+            <li>Track wholesale CTA clicks.</li>
+            <li>Track wholesale form starts and submissions.</li>
+            <li>Measure referral sources for wholesale traffic separately from guest traffic where possible.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">08 GTM Tracking</div>
+        <h2>Measurement should clarify how guests move by destination, location, and content interest.</h2>
+        <p>
+          The goal is not to overcomplicate reporting. It is to ensure that all meaningful conversion and discovery
+          actions are consistently tracked through GTM so performance is clearer across channels.
+        </p>
+      </div>
+
+      <div class="signal">
+        <p>
+          <strong>Tracking recommendation:</strong> every location-specific Toast destination should be tracked
+          independently, along with the Ballantyne OpenTable path, shared catering clicks, location selector
+          interactions, and key menu discovery behaviors.
+        </p>
+      </div>
+
+      <p style="margin-top: 18px;">
+        The current GA4 export shows page activity, but no configured <strong>key events</strong>. That makes the GTM
+        measurement layer especially important in the redesign so Copain can evaluate performance by location,
+        destination, and content interest more reliably.
+        <span class="tooltip" tabindex="0">
+          <span class="tooltip-dot">i</span>
+          <span class="tooltip-bubble">Analytics note: the current export shows page-level activity across the site, but the <strong>Key events</strong> column is 0 throughout, limiting conversion insight.</span>
+        </span>
+      </p>
+
+      <div class="split" style="margin-top: 20px;">
+        <div class="tile">
+          <div class="meta">Recommended Events</div>
+          <ul>
+            <li>Outbound order click by location</li>
+            <li>Outbound reservation click to Ballantyne OpenTable</li>
+            <li>Catering outbound click</li>
+            <li>Location selector opened and location selected</li>
+            <li>Menu page views</li>
+            <li>Featured item clicks</li>
+            <li>Seasonal item clicks</li>
+            <li>Repeat visits to featured-item or seasonal modules</li>
+            <li>Wholesale CTA clicks and lead form submissions</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Illustrative Naming</div>
+          <ul>
+            <li><strong>order_click_southpark</strong></li>
+            <li><strong>order_click_winston_salem</strong></li>
+            <li><strong>order_click_ballantyne</strong></li>
+            <li><strong>reserve_click_ballantyne</strong></li>
+            <li><strong>catering_click</strong></li>
+            <li><strong>featured_item_click_{item_name}</strong></li>
+            <li><strong>seasonal_item_click_{item_name}</strong></li>
+            <li><strong>menu_location_switch_{location}</strong></li>
+            <li><strong>menu_pdf_download_{location}</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top: 18px;">
+        This structure makes it easier to understand where traffic is flowing, which locations are attracting the most
+        high-intent actions, and how menu exploration supports conversion.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">09 Page Structure</div>
+        <h2>A compact page architecture can still support rich storytelling.</h2>
+        <p>
+          The site map should stay disciplined, while supporting flexible content modules and conversion utilities that
+          make the experience feel complete.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="tile">
+          <div class="meta">Core Pages</div>
+          <ul>
+            <li>Home</li>
+            <li>Menu</li>
+            <li>Catering</li>
+            <li>Locations</li>
+            <li>About</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Conversion Utilities</div>
+          <ul>
+            <li>Order Now location selector modal or dropdown</li>
+            <li>Direct Reserve link to Ballantyne OpenTable</li>
+            <li>Shared catering inquiry path</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tile" style="margin-top: 20px;">
+        <div class="meta">Supporting Pages</div>
+        <ul>
+          <li>Menu overview page with location-aware filtering in the page experience</li>
+          <li>Locations overview page with optional dropdown access to child pages</li>
+          <li>Individual location pages for SouthPark, Winston-Salem, and Ballantyne</li>
+          <li>Contact and Wholesale pages linked through the footer and secondary navigation</li>
+          <li>Seasonal menu or promotional landing pages</li>
+          <li>Dedicated catering landing page</li>
+          <li>Dedicated wholesale page</li>
+          <li>Featured menu collections if content volume supports them</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">10 Recommendation Summary</div>
+        <h2>The central recommendation is a site that feels generous, clear, and conversion-aware.</h2>
+      </div>
+
+      <div class="tile">
+        <ul>
+          <li>Use <strong>Menu</strong>, <strong>Catering</strong>, <strong>Locations</strong>, and <strong>About</strong> as the primary navigation pages.</li>
+          <li>Keep <strong>Locations</strong> as a clickable overview page and add individual landing pages for each location.</li>
+          <li>An optional <strong>Locations</strong> dropdown can surface child pages, but the parent page should remain clickable.</li>
+          <li>Use one structured HTML <strong>Menu</strong> page as the primary discovery experience, with location filters and PDF downloads as a fallback.</li>
+          <li>Cross-link individual location pages with their corresponding menu views so users can move naturally between place-based and product-based discovery.</li>
+          <li>Move <strong>Contact</strong> from the primary navigation to the footer and other secondary navigation patterns.</li>
+          <li>Use <strong>Order Now</strong> and <strong>Reserve</strong> as prominent header CTA buttons.</li>
+          <li>Do <strong>not</strong> force location selection on site entry.</li>
+          <li>Open a location selector only after a guest clicks <strong>Order Now</strong>.</li>
+          <li>Route <strong>Order Now</strong> to the correct Toast link by selected location.</li>
+          <li>Route <strong>Reserve</strong> directly to the Ballantyne OpenTable link.</li>
+          <li>Use one shared catering destination for all locations.</li>
+          <li>Treat <strong>Catering</strong> as a major business pathway, especially for seasonal campaigns and pre-orders.</li>
+          <li>Keep <strong>Wholesale</strong> visible as a secondary pathway rather than a primary navigation item.</li>
+          <li>Track each location-specific outbound Toast click and the Ballantyne OpenTable click in GTM.</li>
+          <li>Track catering clicks, wholesale leads, location selector interactions, and key menu discovery events in GTM.</li>
+          <li>Treat menu discovery as a primary experience goal, not a secondary one.</li>
+          <li>Use featured and seasonal content to make the site worth revisiting as an information tool, not only a conversion gateway.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">11 SEO Recommendations</div>
+        <h2>Organic search should extend Copain’s brand reach beyond branded traffic.</h2>
+        <p>
+          The current site already does a strong job expressing Copain’s identity as a French bakery and coffee shop,
+          with distinctive language around boulangerie, patisserie, and daily bread. The opportunity now is to pair
+          that brand strength with a clearer organic search strategy that captures more location and product intent.
+        </p>
+      </div>
+
+      <div class="signal">
+        <p>
+          <strong>SEO recommendation:</strong> build the next site so each major offering, location, and seasonal story
+          has an indexable destination that can earn visibility for both branded and non-branded search.
+        </p>
+      </div>
+
+      <div class="split" style="margin-top: 20px;">
+        <div class="tile">
+          <div class="meta">Location + Product Intent</div>
+          <ul>
+            <li>Build SEO around the way guests actually search by combining location and product intent.</li>
+            <li>Create stronger indexable relevance for searches such as <strong>French bakery Charlotte</strong>, <strong>bakery SouthPark</strong>, <strong>bakery Ballantyne</strong>, and <strong>bakery Winston-Salem</strong>.</li>
+            <li>Support product-driven intent around terms like <strong>bakery catering Charlotte</strong>, <strong>croissants Charlotte</strong>, and <strong>artisan bread Charlotte</strong>.</li>
+            <li>The current brand positioning is strong; the next step is improving visibility for non-branded discovery.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">SEO-Friendly Architecture</div>
+          <ul>
+            <li>Use a clear crawlable structure built around <strong>Home</strong>, <strong>Menu</strong>, <strong>Catering</strong>, <strong>Locations</strong>, and <strong>About</strong>.</li>
+            <li>Support that structure with <strong>individual location pages</strong> and <strong>seasonal or promotional landing pages</strong>.</li>
+            <li>Ensure each major business offering has its own indexable destination rather than relying on PDFs or utility-only paths.</li>
+            <li>Where duplicate or platform-generated URLs exist, consolidate them to a clear canonical page rather than allowing multiple identical paths to compete.</li>
+            <li>This will create a cleaner foundation for both organic visibility and internal linking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top: 20px;">
+        <div class="tile">
+          <div class="meta">Menu Discovery For SEO</div>
+          <ul>
+            <li>Make the <strong>Menu</strong> experience more content-rich and indexable in HTML.</li>
+            <li>Organize content around featured categories such as <strong>breads</strong>, <strong>pastries</strong>, <strong>croissants</strong>, <strong>sandwiches</strong>, <strong>seasonal specialties</strong>, and <strong>house favorites</strong>.</li>
+            <li>This improves both guest browsing and organic relevance for product-level search behavior.</li>
+            <li>Menu discovery should work as both a user experience tool and a search visibility asset.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">Local SEO</div>
+          <ul>
+            <li>Build stronger individual location pages for <strong>SouthPark</strong>, <strong>Winston-Salem</strong>, and <strong>Ballantyne</strong>.</li>
+            <li>Each page should include unique copy, location-specific details, and the appropriate action paths, with <strong>Reserve</strong> reserved for Ballantyne.</li>
+            <li>Location pages and location-specific menu views should link to one another to strengthen local relevance and improve guest navigation.</li>
+            <li>This supports local search intent while also improving the usefulness of the site for guests comparing locations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top: 20px;">
+        <div class="tile">
+          <div class="meta">Catering SEO</div>
+          <ul>
+            <li>Create a stronger dedicated <strong>Catering</strong> page with richer supporting copy and clearer internal pathways.</li>
+            <li>Treat that main page as the primary canonical destination unless a seasonal or campaign page has materially different content.</li>
+            <li>Support major occasions and promotions with dedicated landing pages only when they are meaningfully distinct, not duplicated route variants.</li>
+            <li>This is both a conversion opportunity and an organic visibility opportunity, especially given the current importance of catering traffic and the need to avoid duplicated URLs.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <div class="meta">On-Page Structure + Measurement</div>
+          <ul>
+            <li>Strengthen page titles, meta descriptions, heading hierarchy, internal linking, and supporting copy throughout the site.</li>
+            <li>Use internal linking intentionally between location pages, menu views, catering pages, and seasonal content so high-intent paths reinforce one another.</li>
+            <li>Keep the execution thoughtful and readable rather than overly technical or keyword-heavy.</li>
+            <li>Use GTM to understand which organic landing pages, featured menu paths, and location pages lead to engagement and outbound action.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tile" style="margin-top: 20px;">
+        <div class="meta">Slug Migration + Redirects</div>
+        <ul>
+          <li>If any existing page paths change in the redesign, map old slugs to the new destinations with clean redirects.</li>
+          <li>This is especially important for legacy location, catering, menu, and seasonal campaign URLs that may already have search value, external links, or platform-generated duplicates.</li>
+          <li>A redirect plan should be part of launch readiness so organic visibility and user continuity are preserved during the transition.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-index">12 Final Review</div>
+        <h2>Recommended new pages and major functionality changes.</h2>
+        <p>
+          Below is a concise review of the additions and enhancements that would make the redesign feel complete from
+          both a guest-experience and measurement standpoint.
+        </p>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="meta">New Or Enhanced Pages</div>
+          <ul>
+            <li><strong>Enhanced homepage</strong> with stronger discovery and conversion sections</li>
+            <li><strong>Dedicated Menu page</strong> built for browsing featured and seasonal offerings by location</li>
+            <li><strong>Enhanced Catering page</strong> with a clearer inquiry journey, stronger consumer value, and organic search value</li>
+            <li><strong>Locations overview page</strong> that remains the primary destination for the nav item</li>
+            <li><strong>Individual SEO-focused location pages</strong> for SouthPark, Winston-Salem, and Ballantyne</li>
+            <li><strong>Individual location pages</strong> with location-specific details and action paths</li>
+            <li><strong>Footer-level Contact pathway</strong> in place of a primary navigation item</li>
+            <li><strong>Dedicated Wholesale page</strong> as a secondary B2B pathway</li>
+            <li><strong>Featured and seasonal content modules</strong> designed to support repeat visits</li>
+            <li><strong>Seasonal or promotional landing pages</strong> for campaigns and special offerings when the content is truly distinct</li>
+            <li><strong>Enhanced Menu page for search visibility and discovery</strong></li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <div class="meta">Major Functionality Changes</div>
+          <ul>
+            <li><strong>Locations</strong> can support an optional dropdown while keeping the parent overview page clickable</li>
+            <li><strong>Menu</strong> shifts from PDF-first browsing to a structured HTML experience with location-aware filtering</li>
+            <li><strong>Contact</strong> moves from the primary navigation to the footer and secondary navigation paths</li>
+            <li><strong>Order Now</strong> opens a location selector, then routes to the correct Toast link</li>
+            <li><strong>Reserve</strong> routes directly to Ballantyne’s OpenTable page</li>
+            <li><strong>Catering</strong> routes to one shared destination for all locations</li>
+            <li><strong>GTM tracking</strong> is added for all location-specific Toast clicks and the Ballantyne OpenTable click</li>
+            <li><strong>GTM tracking</strong> is added for catering clicks, wholesale leads, and menu discovery interactions</li>
+            <li><strong>Preferred location memory</strong> can be added as an optional convenience for returning guests</li>
+            <li><strong>Improved internal linking and page structure</strong> to support search visibility</li>
+            <li><strong>Seasonal landing pages</strong> support campaign promotion and organic search capture</li>
+            <li><strong>Redirect mapping for legacy slugs</strong> preserves search equity when page paths change</li>
+            <li><strong>Duplicate or platform-generated URL variants</strong> are consolidated to canonical destinations</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        The strongest version of this site will make it easy to act, pleasant to explore, and clear to measure,
+        all while feeling unmistakably like Copain.
+      </p>
+    </section>
+  </div>
+</body>
+
+</html>
